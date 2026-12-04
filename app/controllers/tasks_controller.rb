@@ -19,8 +19,10 @@ class TasksController < ApplicationController
   end
 
   def create
-    @task = Task.new(task_params)
-    if @task.save
+    result = Tasks::CreateOperation.call(params: task_params)
+    @task = result.data
+
+    if result.success?
       redirect_to root_path, notice: "Task was successfully created."
     else
       @epics = Epic.all
